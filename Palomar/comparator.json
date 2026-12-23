@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "GromovFlatFillingLipschitz3DChallenge.gromov_flat_filling_volume_minimality_lipschitz_3D",
+    "GromovFlatFillingLipschitz3DChallenge.gromov_flat_filling_quantitative_stability_lipschitz_3D",
+    "GromovFlatFillingLipschitz3DChallenge.gromov_flat_filling_approx_isometry_lipschitz_3D",
+    "GromovFlatFillingLipschitz3DChallenge.euclidean_cube_boundary_filling_witness"
+  ],
+  "definition_names": [
+    "GromovFlatFillingLipschitz3DChallenge.stdBasis3",
+    "GromovFlatFillingLipschitz3DChallenge.boxCoordEquiv",
+    "GromovFlatFillingLipschitz3DChallenge.boxCube",
+    "GromovFlatFillingLipschitz3DChallenge.boxPoint",
+    "GromovFlatFillingLipschitz3DChallenge.boxSetND",
+    "GromovFlatFillingLipschitz3DChallenge.closedBox3",
+    "GromovFlatFillingLipschitz3DChallenge.gradVec",
+    "GromovFlatFillingLipschitz3DChallenge.clmToMat",
+    "GromovFlatFillingLipschitz3DChallenge.metricPullbackDefect",
+    "GromovFlatFillingLipschitz3DChallenge.riemSpeed",
+    "GromovFlatFillingLipschitz3DChallenge.riemCurveLen",
+    "GromovFlatFillingLipschitz3DChallenge.AdmissibleCurve",
+    "GromovFlatFillingLipschitz3DChallenge.riemDist",
+    "GromovFlatFillingLipschitz3DChallenge.riemVolumeBox"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

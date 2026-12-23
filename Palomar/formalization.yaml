@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Unconditional 3D Gromov Flat Filling-Volume Minimality and Quantitative L^2 Stability for Raw
+    Lipschitz McShane Extensions
+  description: Standalone Lean 4 (v4.36.0) + Mathlib formalization of unconditional 3D Gromov flat filling-volume
+    minimality (L^3 <= Vol(Q_L, g)) and compactness-free quantitative intrinsic L^2 stability with explicit
+    constant 6 (sqrt(3) + 1)^2 directly from boundary distance dominance d_g >= d_{I_3} on B x B, with
+    zero C^2 regularity assumption on the McShane extension and zero Rademacher machinery, proved via
+    C^2 polynomial mollification and r-independent collar blending.
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.DG
+  - math.MG
+  - math.AP
+  msc2020:
+  - 53C24
+  - 53C23
+  - 35R30
+sources:
+- title: Filling Riemannian manifolds
+  authors:
+  - Mikhael Gromov
+  type: paper
+  location: Journal of Differential Geometry 18 (1983), no. 1, 1-147; doi:10.4310/jdg/1214509283
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes unconditional 3D flat-target filling-volume minimality L^3 <= Vol(Q_L, g) from boundary
+    distance dominance ||p - q|| <= d_g(p, q) on B x B for arbitrary continuous positive-definite metrics
+    g via polynomial mollification of the raw Lipschitz McShane coordinate extension and smooth collar
+    blending (zero C^2 regularity assumption on the McShane map and zero Rademacher theorem).
+- title: Boundary rigidity and filling volume minimality of metrics close to a flat one
+  authors:
+  - Dmitri Burago
+  - Sergei Ivanov
+  type: paper
+  location: Annals of Mathematics (2) 171 (2010), no. 2, 1183-1211; doi:10.4007/annals.2010.171.1183
+  relationship: background
+  author_endorsement: n/a
+  note: Provides the broader Riemannian filling-volume and boundary-rigidity context; this formalization
+    proves flat-target filling-volume minimality and pairs it with a compactness-free quantitative intrinsic
+    L^2 stability inequality on inner cubes Q_{L - 2r} with explicit dimension-only constant 6 (sqrt(3)
+    + 1)^2.
+completeness:
+  scope: complete
+  note: All four compared theorem proofs in Palomar/Solution.lean and all supporting theorems in GromovFlatFillingLipschitz3D.lean
+    compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice,
+    Quot.sound). Passing from the sequence of C^2 eta-approximate isometries at equality Vol(Q_L, g) =
+    L^3 to a limiting global C^1 Riemannian isometry (Arzela-Ascoli / Myers-Steenrod) is explicitly outside
+    scope and not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Proved compact cube thickening, explicit C^2 collar cutoff with |grad chi| <= 4/r,
+      uniform Riemannian speed modulus of continuity, polynomial mollification of truncated McShane extensions
+      with |D Phi_h v| <= (1 + eps) riemSpeed g x v, r-independent collar Jacobian determinant bound,
+      exact 3D Piola-divergence degree identity, and spectral AM-GM L^2 stability.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents. Every proof is checked
+    by the Lean 4 kernel using strictly standard axioms. Supporting files under MathlibExt/ include 13
+    verbatim Apache-2.0 modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. Proves Gromov flat-target filling-volume
+    minimality and quantitative inner-cube L^2 stability directly from boundary distance dominance on
+    B x B for continuous positive-definite metrics g on R^3 with zero C^2 assumption on mcshaneExt. Extracting
+    a limiting global C^1 isometry at equality Vol(Q_L, g) = L^3 is left as future work.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry, zero native_decide,
+    and strictly standard Lean axioms.
+alignment:
+  namespace: GromovFlatFillingLipschitz3DChallenge
+  statements:
+  - source: Gromov (1983), unconditional 3D flat filling-volume minimality L^3 <= Vol(Q_L, g) for raw
+      Lipschitz McShane extensions
+    lean: GromovFlatFillingLipschitz3DChallenge.gromov_flat_filling_volume_minimality_lipschitz_3D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to GromovFlatFillingLipschitz3D.gromov_flat_filling_volume_minimality_lipschitz_3D.
+  - source: Unconditional compactness-free quantitative intrinsic L^2 stability on inner cubes Q_{L -
+      2r} with constant 6 (sqrt(3) + 1)^2
+    lean: GromovFlatFillingLipschitz3DChallenge.gromov_flat_filling_quantitative_stability_lipschitz_3D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to GromovFlatFillingLipschitz3D.gromov_flat_filling_quantitative_stability_lipschitz_3D.
+  - source: Unconditional C^2 eta-approximate isometries at filling equality Vol(Q_L, g) = L^3
+    lean: GromovFlatFillingLipschitz3DChallenge.gromov_flat_filling_approx_isometry_lipschitz_3D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to GromovFlatFillingLipschitz3D.gromov_flat_filling_approx_isometry_lipschitz_3D.
+  - source: Non-vacuous boundary-only Euclidean cube witness (B = dQ_L, g = I_3, Vol = L^3)
+    lean: GromovFlatFillingLipschitz3DChallenge.euclidean_cube_boundary_filling_witness
+    module: Palomar.Solution
+    status: proved
+    note: Restricts GromovFlatFillingLipschitz3D.euclidean_cube_filling_witness to the pure 2D boundary
+      faces B = dQ_L.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes 13 verbatim upstream Apache-2.0
+  helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []

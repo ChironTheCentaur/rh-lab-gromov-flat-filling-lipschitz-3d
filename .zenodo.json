@@ -1,0 +1,22 @@
+{
+  "title": "Unconditional 3D Gromov Flat Filling-Volume Minimality and Quantitative L^2 Stability for Raw Lipschitz McShane Extensions (Lean 4)",
+  "upload_type": "software",
+  "description": "Standalone Lean 4 (v4.36.0) + Mathlib formalization of unconditional 3D Gromov flat filling-volume minimality (L^3 <= Vol(Q_L, g)) and compactness-free quantitative intrinsic L^2 stability with explicit constant 6 (sqrt(3) + 1)^2 directly from boundary distance dominance d_g >= d_{I_3} on B x B, with zero C^2 regularity assumption on the McShane extension and zero Rademacher machinery, proved via C^2 polynomial mollification and r-independent collar blending.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "Gromov filling volume",
+    "boundary rigidity",
+    "McShane extension",
+    "Lipschitz mollification",
+    "Riemannian geometry",
+    "quantitative stability",
+    "formal verification"
+  ]
+}
